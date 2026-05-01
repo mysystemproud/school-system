@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Students</title>
+
+        <style>
+            body {
+                font-family: sans-serif;
+                background: fixed;
+                padding: 20px;
+            }
+
+            input {
+                padding: 10px;
+                margin: 5px;
+            }
+
+            button {
+                padding: 10px;
+            }
+
+            table {
+                width: 100%;
+                margin-top: 20px;
+                background: white;
+                border-collapse: collapse;
+            }
+
+            th, td {
+                padding: 10px;
+                border: 1px sandybrown;
+            }
+
+            th {
+                background: local;
+                color: black;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Students Page</h1>
+     <form action="/add_student" method="POST">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="text" name="class" placeholder="class" required>
+        <button type="submit">Add student</button>
+     </form>
+
+     <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Class</th>
+        </tr>
+
+        {% for student in student %}
+        <tr>
+            
+            <td>{{student.name}}</td>
+            <td>{{student.age}}</td>
+            <td>{{student.class}}</td>
+        </tr>
+        {% endfor %}
+     </table>
+    </body>
+</html>
